@@ -1,0 +1,41 @@
+public class Spotify {
+//To get User Profile Name
+    public static void UserProfile(){
+        Http http = new http();
+        Httprequest request = new Httprequest();
+        request.setMethod('GET');
+        request.setEndpoint('callout:SixthCredential/v1/users/31rzxzhwoilp2oc6hfzbz54y6cxi');
+        Httpresponse response = Http.send(request);
+       // System.debug(response.getBody());
+        Map<String, Object> idp = (Map<String,Object>) JSON.deserializeUntyped(response.getBody());
+        System.debug(idp.get('display_name'));
+        System.debug('Status Code '+ response.getStatusCode());
+        
+    }
+    //To get User Playlist is public status
+    public static void GetPlaylist(){
+      Http http = new Http();
+      Httprequest request = new Httprequest();
+      request.setMethod('GET');
+      request.setEndpoint('callout:SixthCredential/v1/playlists/5dsYNk9fvhITw1471wkjAh');
+      Httpresponse response = Http.send(request);
+     // System.debug(response.getBody());
+      Map<String, Object> imp = (Map<String, Object>) JSON.deserializeUntyped(response.getBody());
+      System.debug(imp.get('public'));
+      System.debug('Status Code '+ response.getStatusCode());  
+        
+    }
+    // To create Motivational List
+    public static void CreatePlaylist(){
+        Http http = new Http();
+        Httprequest request = new Httprequest();
+        request.setMethod('POST');
+        request.setEndpoint('callout:SixthCredential/v1/users/31rzxzhwoilp2oc6hfzbz54y6cxi/playlists');
+        request.setHeader('Content-Type', 'application/json');
+        request.setBody('{"name": "Motivational Playlist","description": "Playlist made through rest api from another system","public": true}');
+    	Httpresponse response = Http.send(request);
+        System.debug('Status Code '+ response.getStatusCode());
+        
+    }
+
+}
